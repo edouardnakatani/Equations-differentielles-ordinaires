@@ -6,7 +6,7 @@ Nous comparerons les différentes méthodes sur l'exemple d'une équation test d
 Il s'agit d'une équation différentielle autonome, c'est à dire qu'elle peut se mettre sous la forme $y'(t) = f(y(t))$ c'est-à-dire que $y'(t)$ ne dépend pas de $t$
 
 L'équation test de Dahlquist correspond au problème de Cauchy suivant :
-$\left\{
+$\displaystyle \left\{
 \begin{array}{l}
 y'(t) = - y(t) \\
 y(0) = 1
@@ -17,7 +17,7 @@ La solution de ce problème de Cauchy est $y(t) = e^{- t}$
 ## Généralités
 
 Dans ce projet, on cherche à approcher la solution du problème de Cauchy
-$\left\{
+$\displaystyle \left\{
 \begin{array}{l}
 y'(t) = f(y(t)) \\
 y(0) = y_0
