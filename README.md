@@ -6,13 +6,13 @@ Nous comparerons les différentes méthodes sur l'exemple d'une équation test d
 Il s'agit d'une équation différentielle autonome, c'est à dire qu'elle peut se mettre sous la forme $\displaystyle y'(t) = f(y(t))$ c'est-à-dire que $\displaystyle y'(t)$ ne dépend pas de $t$
 
 L'équation test de Dahlquist correspond au problème de Cauchy suivant :
-$\begin{cases} y'(t) = f(y(t)) \\ y(0) = y_0 \end{cases}$
+$\begin{cases} y'(t) = - y(t) \\\ y(0) = 1 \end{cases}$
 La solution de ce problème de Cauchy est $\displaystyle y(t) = e^{- t}$
 
 ## Généralités
 
 Dans ce projet, on cherche à approcher la solution du problème de Cauchy
-$\begin{cases} y'(t) = f(y(t)) \\ y(0) = y_0 \end{cases}$
+$\begin{cases} y'(t) = f(y(t)) \\\ y(0) = y_0 \end{cases}$
 sur le segment $[0, T]$
 Le problème est discrétisé, c'est-à-dire que les valeurs approchées $y_i$ de la fonction $y$ sont données en certains points du segment que l'on note $\displaystyle t_i, i \in \{0, \dots, n \}$ avec $\displaystyle t_0 = 0$ et $\displaystyle t_n = T
 
