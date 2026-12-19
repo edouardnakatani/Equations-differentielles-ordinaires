@@ -32,7 +32,7 @@ Ce segment est discrétisé, c'est-à-dire que les valeurs approchées $y_i$ de 
 
 ### Maillage
 
-On choisit ici un maillage régulier du segment $[0, T]$, c'est-à-dire que $\displaystyle \forall i \in \{0, \dots, n - 1 \}, t_{i + 1} - t_i = \frac{T}{n}$
+On choisit ici un maillage régulier du segment $[0, T]$, c'est-à-dire que $`\displaystyle \forall i \in \{0, \dots, n - 1 \}, t_{i + 1} - t_i = \frac{T}{n}`$
 Autrement dit, les $t_i$ sont également espacés avec un pas $\displaystyle h = \frac{T}{n}$
 
 ### Passage de $y_i$ à $y_{i + 1}$
