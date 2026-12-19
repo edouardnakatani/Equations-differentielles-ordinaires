@@ -5,7 +5,7 @@ Ce projet présente différentes méthodes de résolution numérique d'équation
 Nous comparerons les différentes méthodes sur l'exemple d'une équation test de Dahlquist.
 Il s'agit d'une équation différentielle autonome, c'est à dire qu'elle peut se mettre sous la forme $\displaystyle y'(t) = f(y(t))$ c'est-à-dire que $\displaystyle y'(t)$ ne dépend pas de $t$
 
-L'équation test de Dahlquist correspond au problème de Cauchy suivant : $\left\{ \begin{array}{l} y'(t) = -y(t) \\ y(0) = 1 \end{array} \right.$
+L'équation test de Dahlquist correspond au problème de Cauchy suivant : $$\begin{cases} y'(t) = -y(t) \\ y(0) = 1 \end{cases}$$
 
 La solution de ce problème de Cauchy est $\displaystyle y(t) = e^{- t}$
 
