@@ -3,13 +3,13 @@
 Ce projet présente différentes méthodes de résolution numérique d'équations différentielles ordinaires du premier ordre. Pour rappel, il s'agit d'équations différentielles faisant intervenir une fonction d'une seule variable ainsi que sa dérivée première.
 
 Nous comparerons les différentes méthodes sur l'exemple d'une équation test de Dahlquist.
-Il s'agit d'une équation différentielle autonome, se mettant donc par définition sous la forme $\displaystyle y'(t) = f(y(t))$ c'est-à-dire que $\displaystyle y'(t)$ ne dépend pas de $t$
+Il s'agit d'une équation différentielle autonome, se mettant donc par définition sous la forme $\displaystyle y^{\prime}(t) = f(y(t))$ c'est-à-dire que $\displaystyle y^{\prime}(t)$ ne dépend pas de $t$
 
 L'équation test de Dahlquist correspond au problème de Cauchy suivant :
 
 $$
 \begin{cases}
-y'(t) = -y(t) \\
+y^{\prime}(t) = -y(t) \\
 y(0) = 1
 \end{cases}
 $$
@@ -19,9 +19,16 @@ La solution de ce problème de Cauchy est $\displaystyle y(t) = e^{- t}$
 ## Généralités
 
 Dans ce projet, on cherche à approcher la solution du problème de Cauchy
-$\begin{cases} y'(t) = f(y(t)) \\\ y(0) = y_0 \end{cases}$
+
+$$
+\begin{cases}
+y^{\prime}(t) = f(y(t)) \\
+y(0) = y_0
+\end{cases}
+$$
+
 sur le segment $[0, T]$
-Le problème est discrétisé, c'est-à-dire que les valeurs approchées $y_i$ de la fonction $y$ sont données en certains points du segment que l'on note $\displaystyle t_i, i \in \{0, \dots, n \}$ avec $\displaystyle t_0 = 0$ et $\displaystyle t_n = T$
+Ce segment est discrétisé, c'est-à-dire que les valeurs approchées $y_i$ de la fonction $y$ sont données en certains points du segment que l'on note $\displaystyle t_i, i \in \{0, \dots, n \}$ avec $\displaystyle t_0 = 0$ et $\displaystyle t_n = T$
 
 ### Maillage
 
@@ -31,7 +38,7 @@ Autrement dit, les $t_i$ sont également espacés avec un pas $\displaystyle h =
 ### Passage de $y_i$ à $y_{i + 1}$
 
 Chaque méthode présentée ici donne une manière différente de calculer $y_{i + 1}$ en fonction de $y_i$
-Cela revient à estimer la valeur moyenne de $y'$ sur le segment $[t_i, t_{i + 1}]$ puis à la multiplier par le pas $h$ pour déterminer l'incrément $y_{i + 1} - y_i$
+Cela revient à estimer la valeur moyenne de $y^{\prime}$ sur le segment $[t_i, t_{i + 1}]$ puis à la multiplier par le pas $h$ pour déterminer l'incrément $y_{i + 1} - y_i$
 Les méthodes présentées ici sont dites explicites, c'est-à-dire que $y_{i + 1}$ est défini explicitement et non pas comme la solution d'une équation.
 
 ## Méthode d'Euler explicite
