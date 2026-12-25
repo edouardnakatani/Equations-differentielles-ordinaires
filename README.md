@@ -49,6 +49,8 @@ y_0 = y^0 \\
 \end{cases}
 $$
 
+La méthode d'Euler explicite
+
 ## Méthodes de Runge-Kutta
 
 Du nom de Carl Runge (1856 - 1927) et Wilhelm Martin Kutta 1867 - 1944), mathématiciens allemands.
