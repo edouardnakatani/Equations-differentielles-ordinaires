@@ -49,24 +49,51 @@ y_0 = y^0 \\
 \end{cases}
 $$
 
-La méthode d'Euler explicite
+La méthode d'Euler explicite choisit donc $'\hat{f_i} = f(y_i)'$ pour approcher la valeur moyenne de $'y' = f(y)'$ sur le segment $'[t_i, t_{i + 1}]'$\
+Puisque l'on utilise donc la valeur de $'f'$ à gauche du segment, la méthode d'Euler explicite est l'analogue de la méthode des rectangles à gauche pour le calcul d'intégrales.
 
 ## Méthodes de Runge-Kutta
 
-Du nom de Carl Runge (1856 - 1927) et Wilhelm Martin Kutta 1867 - 1944), mathématiciens allemands.
+Du nom de Carl Runge (1856 - 1927) et Wilhelm Martin Kutta (1867 - 1944), mathématiciens allemands.
 
 ### Méthode de Runge-Kutta d'ordre 2
 
-À venir.
+Dans la méthode de Runge-Kutta d'ordre 2, on cherche à approcher la valeur moyenne de $'f \circ y'$ sur le segment $'[t_i, t_{i + 1}]'$ par la valeur de $'f \circ y'$ en $'\displaystyle t_{i + \frac{1}{2}} = \frac{t_i + t_{i + 1}}{2}'$, c'est-à-dire au milieu du segment $'[t_i, t_{i + 1}]'$\
+Ne connaissant pas $'y(t_{i + \frac{1}{2}})'$ (que l'on notera $'y_{i + \frac{1}{2}}'$), la première étape consiste à en donner une valeur approchée.\
+Pour cela, on utilise la méthode d'Euler explicite, c'est-à-dire $'\displaystyle y_{i + \frac{1}{2}} = y_i + \frac{h}{2} f(y_i)'$\
+Puis on utilise $'\hat{f_i} = f(y_{i + \frac{1}{2}})'$ d'où
+
+$$
+\begin{cases}
+y_0 = y^0 \\
+\displaystyle \forall i \in \{0, \dots, n - 1\}, y_{i + 1} = y_i + h f(y_i + \frac{h}{2} f(y_i))
+\end{cases}
+$$
 
 ### Méthode de Runge-Kutta d'ordre 4
 
-À venir.
+Enfin, la méthode de Runge-Kutta d'ordre 4 construit $'\hat{f_i}'$ à partir de plusieurs estimations de la valeur de $'f \circ y'$ à gauche, au milieu et à droite du segment $'[t_i, t_{i + 1}]'$
+
+À gauche du segment (en $'t_i'$), on prend $'k_1 = f(y_i)'$ comme dans la méthode d'Euler explicite.\
+Au milieu du segment (en $'t_{i + \frac{1}{2}}'$), on prend $'\displaystyle k_2 = f(y_i + \frac{h}{2} k_1) = f(y_i + \frac{h}{2} f(y_i))'$ comme dans la méthode de Runge-Kutta d'ordre 2.\
+Cette valeur est réutilisée afin de donner une nouvelle estimation de $'f \circ y'$ en $'t_{i + \frac{1}{2}}'$ qui est $'\displaystyle k_3 = f(y_i + \frac{h}{2} k_2) = f(y_i + \frac{h}{2} f(y_i + \frac{h}{2} f(y_i)))'$
+$'k_3'$ est lui-même utilisé à droite du segment (en $'t_{i + 1}'$), avec $'\displaystyle k_4 = f(y_i + h k_3) = f(y_i + h f(y_i + \frac{h}{2} f(y_i + \frac{h}{2} f(y_i))))'$
+
+$'\hat{f_i}'$ est la moyenne pondérée des $'k_j'$ avec les coefficients $'\displaystyle (\frac{1}{6}, \frac{1}{3}, \frac{1}{3}, \frac{1}{6})'$, c'est-à-dire $'\displaystyle \hat{f_i} = \frac{k_1 + 2 k_2 + 2 k_3 + k_4}{6}'$\
+Ainsi,
+
+$$
+\begin{cases}
+y_0 = y^0 \\
+\displaystyle \forall i \in \{0, \dots, n - 1\}, k_{i, 1} = f(y_i) ; k_{i, 2} = f(y_i + \frac{h}{2} k_{i, 1}) ; k_{i, 3} = f(y_i + \frac{h}{2} k_{i, 2}) ; k_{i, 4} = f(y_i + h k_{i, 3}) \\
+\displaystyle y_{i + 1} = y_i + h \frac{k_{i, 1} + 2 k_{i, 2} + 2 k_{i, 3} + k_{i, 4}}{6}
+\end{cases}
+$$
 
 ## Équation test de Dahlquist
 
 Du nom de Germund Dahlquist (1925 - 2005), mathématicien suédois.\
-Une équation test de Dahlquist s'écrit $`y'(t) = \lambda y(t), \lambda \in \mathbb{C}`$\
+Une équation test de Dahlquist s'écrit $'y'(t) = \lambda y(t), \lambda \in \mathbb{C}'$\
 Il s'agit d'un type d'équation très couramment utilisé pour tester la stabilité de schémas numériques d'intégration. En l'occurence, on traitera le problème de Cauchy suivant :
 
 $$
@@ -76,3 +103,20 @@ y(0) = 1
 \end{cases}
 $$
 
+dont la solution est $`\displaystyle \forall t \in \mathbb{R}, y(t) = e^{- t}`$\
+Nos 3 méthodes (Euler explicite, Runge-Kutta d'ordre 2, Runge-Kutta d'ordre 4) sont évaluées sur cette équation test.
+
+## Résolution numérique
+
+On résoud numériquement l'équation test de Dahlquist sur le segment $'[0, 5]'$ avec un pas $'h = 0.5'$, autrement dit le segment comporte $'10'$ subdivisions.\
+On représente ci-dessous la solution analytique et la solution approchée ainsi que l'erreur dans le cas de la méthode d'Euler.
+
+![alt text](Comparaison_Euler.png)
+![alt text](Erreur_Euler.png)
+
+En augmentant le nombre de subdivisions (donc en diminuant le pas), on constate que l'erreur commise diminue quelle que soit la méthode. (Le graphique ci-dessous comporte une échelle logarithmique sur ses deux axes.)
+
+![alt text](Erreur_subdivisions.png)
+
+Cela ne constitue pas une démonstration, mais on remarque que lorsque le pas est divisé par 10 (lorsque l'on fait passer le nombre de subdivisions de $'100'$ à $'1000'$, l'erreur maximale est divisée par environ $`10 = 10^1`$ dans le cas de la méthode d'Euler et par environ $`100 = 10^2`$ et $`10000 = 10^4`$ dans le cas des méthodes de Runge-Kutta d'ordre 2 et 4 respectivement.\
+On retrouve ainsi le fait que la méthode d'Euler est une méthode dite d'ordre $`1`$ et que les méthodes de Runge-Kutta d'ordre 2 et 4 sont des méthodes d'ordre... $`2`$ et... $`4`$ respectivement !
