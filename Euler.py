@@ -9,8 +9,8 @@ def euler(a, b, f, y0, h = 0, n = 0):
     else:
         return None
     T = np.linspace(a, b, int(n + 1))
-    Z = np.zeros(n + 1)
-    Z[0] = y0
+    Y = np.zeros(n + 1)
+    Y[0] = y0
     for i in range(n):
-        Z[i + 1] = Z[i] + h * f(Z[i])
-    return T, Z
+        Y[i + 1] = Y[i] + h * f(Y[i])
+    return T, Y
